@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexa | Investment Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+</head>
+<body>
+    <div id="loader"><div class="spinner"></div></div>
+
+    <div id="app-container" style="display: none;">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+
+        <header>
+            <div class="header-side"></div>
+            <div class="logo">Nexa</div>
+            <div class="header-side right">
+                <button class="notification-icon" aria-label="View notifications">
+                    <i class="fas fa-bell" aria-hidden="true"></i>
+                    <span id="notification-badge" class="notification-badge" style="display: none;"></span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section id="home-page" class="page active">
+                <div class="balance-card">
+                    <h2>Your Balance</h2>
+                    <p class="balance-amount">$0.00</p>
+                </div>
+                <div class="invested-plans-container">
+                    <h2>Your Active Investments</h2>
+                    <p class="no-investments">You have no active investments yet.</p>
+                </div>
+            </section>
+
+            <section id="invest-page" class="page">
+                <h2>Explore Investment Plans</h2>
+                <div class="investment-plans">
+                    <!-- Investment plans could be loaded from Firestore in a more advanced version -->
+                    <div class="plan-card" data-plan-id="1">
+                        <div class="plan-header"><h3>Tech Innovators Fund</h3><p class="price">$500</p></div>
+                        <div class="plan-details">
+                            <div class="detail-item"><span>Profit</span><strong>15%</strong></div>
+                            <div class="detail-item"><span>Risk</span><strong class="low">Low</strong></div>
+                        </div>
+                        <button class="invest-btn" data-name="Tech Innovators Fund" data-price="$500">Invest Now</button>
+                    </div>
+                    <div class="plan-card" data-plan-id="2">
+                        <div class="plan-header"><h3>Green Energy Bond</h3><p class="price">$1000</p></div>
+                        <div class="plan-details">
+                           <div class="detail-item"><span>Profit</span><strong>25%</strong></div>
+                           <div class="detail-item"><span>Risk</span><strong class="medium">Medium</strong></div>
+                        </div>
+                        <button class="invest-btn" data-name="Green Energy Bond" data-price="$1000">Invest Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="p2p-page" class="page">
+                <h2>P2P Marketplace</h2>
+                <p>P2P Feature Coming Soon!</p>
+            </section>
+
+            <section id="profile-page" class="page">
+                <h2>Profile</h2>
+                <div class="profile-info card-style">
+                    <div class="profile-info-item"><label>Your Name</label><p id="profile-name">...</p></div>
+                    <div class="profile-info-item"><label>Your Email</label><p id="profile-email">...</p></div>
+                    <div class="profile-info-item"><label>Referral Code</label><p id="referral-code">...</p></div>
+                </div>
+                <div class="profile-links card-style">
+                    <a href="#" class="internal-link" data-page="complaint-page">Submit a Complaint</a>
+                    <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </section>
+            
+            <section id="complaint-page" class="page">
+                <h2>Submit a Complaint</h2>
+                <div class="card-style">
+                    <form id="complaint-form">
+                        <div class="form-group">
+                            <label for="complaint-subject">Subject</label>
+                            <input type="text" id="complaint-subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="complaint-message">Message</label>
+                            <textarea id="complaint-message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="full-width-btn">Submit</button>
+                    </form>
+                </div>
+            </section>
+            
+        </main>
+
+        <footer>
+            <nav>
+                <a href="#" class="nav-link active" data-page="home-page"><i class="fas fa-home"></i><span>Home</span></a>
+                <a href="#" class="nav-link" data-page="invest-page"><i class="fas fa-chart-line"></i><span>Invest</span></a>
+                <a href="#" class="nav-link" data-page="p2p-page"><i class="fas fa-users"></i><span>P2P</span></a>
+                <a href="#" class="nav-link" data-page="profile-page"><i class="fas fa-user"></i><span>Profile</span></a>
+            </nav>
+        </footer>
+    </div>
+
+    <div id="congrats-modal" class="modal">
+        <div class="modal-content"><span class="close-btn">&times;</span><i class="fas fa-check-circle success-icon"></i><h2>Congratulations!</h2><p>You successfully invested in <strong id="invested-plan-name"></strong>.</p></div>
+    </div>
+    
+    <script defer src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.6.1/firebase-firestore.js"></script>
+    <script defer src="script.js"></script>
+</body>
+</html>

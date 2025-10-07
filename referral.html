@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Program</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+</head>
+<body>
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <header class="static-page-header">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <h1>Referral Program</h1>
+    </header>
+
+    <main class="page-container">
+        <!-- Code Generator Section -->
+        <div class="referral-code-box card-style">
+            <h3>Your Unique Referral Code</h3>
+            <p>Share this code with your friends. When they sign up, you both get a reward!</p>
+            <div class="code-display" id="referral-code"></div>
+            <button id="copy-code-btn"><i class="fas fa-copy"></i> Copy Code</button>
+        </div>
+
+        <!-- "Win" Section -->
+        <div class="referral-winnings-box card-style">
+            <h3>Your Referral Wins</h3>
+            <ul class="referral-list">
+                <li>
+                    <span class="ref-name">Maria S. joined</span>
+                    <span class="ref-reward">+ $0.50</span>
+                </li>
+                <li>
+                    <span class="ref-name">Ahmed K. joined</span>
+                    <span class="ref-reward">+ $0.50</span>
+                </li>
+                <li>
+                    <span class="ref-name">Jane D. joined</span>
+                    <span class="ref-reward">+ $0.50</span>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- JavaScript for this page ONLY -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const referralCodeEl = document.getElementById('referral-code');
+            const copyBtn = document.getElementById('copy-code-btn');
+
+            // 1. Generate and display a random referral code
+            function generateCode() {
+                // Creates a random 6-character alphanumeric code
+                return Math.random().toString(36).substring(2, 8).toUpperCase();
+            }
+            const myCode = generateCode();
+            referralCodeEl.textContent = myCode;
+
+            // 2. Add copy-to-clipboard functionality
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(myCode).then(() => {
+                    // Provide feedback to the user
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    setTimeout(() => {
+                        copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Code';
+                    }, 2000); // Revert back after 2 seconds
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexa | Investment Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Animated background shapes -->
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Nexa</div>
+        <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page Section -->
+        <section id="home-page" class="page active">
+            <div class="hero-section">
+                <div class="balance-card">
+                    <h2>Your Balance</h2>
+                    <p class="balance-amount">$1,250.75</p>
+                    <div class="card-actions">
+                        <button>Deposit</button>
+                        <button>Withdraw</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="invested-plans-container">
+                <h2>Your Active Investments</h2>
+                <!-- Invested plans will be added here by JavaScript -->
+                 <p class="no-investments">You have no active investments yet.</p>
+            </div>
+        </section>
+
+        <!-- Invest Page Section -->
+        <section id="invest-page" class="page">
+            <h2>Explore Investment Plans</h2>
+            <div class="investment-plans">
+                <!-- Plan 1 -->
+                <div class="plan-card" data-plan-id="1">
+                    <div class="plan-header">
+                        <h3>Tech Innovators Fund</h3>
+                        <p class="price">$500</p>
+                    </div>
+                    <div class="plan-details">
+                        <div class="detail-item"><span>Profit</span><strong>15%</strong></div>
+                        <div class="detail-item"><span>Risk</span><strong class="low">Low</strong></div>
+                        <div class="detail-item"><span>Duration</span><strong>6 Months</strong></div>
+                        <div class="detail-item"><span>Management</span><strong>2%</strong></div>
+                    </div>
+                    <button class="invest-btn" data-name="Tech Innovators Fund" data-price="$500">Invest Now</button>
+                </div>
+                <!-- Plan 2 -->
+                <div class="plan-card" data-plan-id="2">
+                     <div class="plan-header">
+                        <h3>Green Energy Bond</h3>
+                        <p class="price">$1,000</p>
+                    </div>
+                    <div class="plan-details">
+                        <div class="detail-item"><span>Profit</span><strong>25%</strong></div>
+                        <div class="detail-item"><span>Risk</span><strong class="medium">Medium</strong></div>
+                        <div class="detail-item"><span>Duration</span><strong>12 Months</strong></div>
+                        <div class="detail-item"><span>Management</span><strong>3%</strong></div>
+                    </div>
+                    <button class="invest-btn" data-name="Green Energy Bond" data-price="$1,000">Invest Now</button>
+                </div>
+                 <!-- Plan 3 -->
+                <div class="plan-card" data-plan-id="3">
+                     <div class="plan-header">
+                        <h3>Crypto Venture</h3>
+                        <p class="price">$2,500</p>
+                    </div>
+                    <div class="plan-details">
+                        <div class="detail-item"><span>Profit</span><strong>75%</strong></div>
+                        <div class="detail-item"><span>Risk</span><strong class="high">High</strong></div>
+                        <div class="detail-item"><span>Duration</span><strong>18 Months</strong></div>
+                        <div class="detail-item"><span>Management</span><strong>5%</strong></div>
+                    </div>
+                    <button class="invest-btn" data-name="Crypto Venture" data-price="$2,500">Invest Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- P2P Page Section -->
+        <section id="p2p-page" class="page">
+            <h2>P2P Marketplace</h2>
+             <div class="p2p-offers">
+                <div class="p2p-card">
+                    <div class="user-info">
+                        <img src="https://i.pravatar.cc/50?img=1" alt="User Avatar">
+                        <div>
+                            <h4>Alice</h4>
+                            <span>98.5% Completion</span>
+                        </div>
+                    </div>
+                    <div class="offer-details">
+                        <p>Rate: <strong>$1.01 / USDT</strong></p>
+                        <p>Available: <strong>$5,000 USDT</strong></p>
+                    </div>
+                    <button class="buy-btn">Buy</button>
+                </div>
+                 <div class="p2p-card">
+                    <div class="user-info">
+                        <img src="https://i.pravatar.cc/50?img=2" alt="User Avatar">
+                        <div>
+                            <h4>Bob Trade</h4>
+                            <span>99.2% Completion</span>
+                        </div>
+                    </div>
+                    <div class="offer-details">
+                        <p>Rate: <strong>$1.02 / USDT</strong></p>
+                        <p>Available: <strong>$10,000 USDT</strong></p>
+                    </div>
+                    <button class="buy-btn">Buy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page Section -->
+        <section id="profile-page" class="page">
+            <h2>Your Profile</h2>
+            <div class="profile-form card-style">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" value="Alex Johnson">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" value="alex.j@example.com">
+                <button>Save Changes</button>
+            </div>
+
+            <div class="profile-links card-style">
+                <a href="#">About Nexa</a>
+                <a href="#">Referral Program</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact Us</a>
+            </div>
+
+            <div class="complain-box card-style">
+                <h3>Submit a Complaint</h3>
+                <textarea placeholder="Please describe your issue..."></textarea>
+                <button>Submit Complaint</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer>
+        <nav>
+            <a href="#" class="nav-link active" data-page="home-page"><i class="fas fa-home"></i><span>Home</span></a>
+            <a href="#" class="nav-link" data-page="invest-page"><i class="fas fa-chart-line"></i><span>Invest</span></a>
+            <a href="#" class="nav-link" data-page="p2p-page"><i class="fas fa-users"></i><span>P2P</span></a>
+            <a href="#" class="nav-link" data-page="profile-page"><i class="fas fa-user"></i><span>Profile</span></a>
+        </nav>
+    </footer>
+
+    <!-- Modals (Popups) -->
+    <div id="congrats-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <i class="fas fa-check-circle success-icon"></i>
+            <h2>Congratulations!</h2>
+            <p>You have successfully invested in <strong id="invested-plan-name"></strong>.</p>
+        </div>
+    </div>
+    
+    <div id="p2p-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Buy from Alice</h2>
+            <form id="p2p-form">
+                <label for="buy-amount">Amount in Dollars ($)</label>
+                <input type="number" id="buy-amount" placeholder="e.g., 100" required>
+                
+                <label>Payment Method</label>
+                <div class="payment-options">
+                    <input type="radio" id="easypaisa" name="payment" value="Easypaisa" checked>
+                    <label for="easypaisa">Easypaisa</label>
+                    <input type="radio" id="jazzcash" name="payment" value="Jazzcash">
+                    <label for="jazzcash">Jazzcash</label>
+                </div>
+                
+                <button type="submit">Proceed to Pay</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
